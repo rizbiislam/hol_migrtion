@@ -18,6 +18,354 @@ from default_schema import TARGET_COLUMNS, sop_default_rules
 
 st.set_page_config(page_title="Holding Tax Data Migrator v2", layout="wide")
 
+st.markdown(
+    """
+    <style>
+    :root {
+        --aero-ink: #172e2a;
+        --aero-muted: #60736e;
+        --aero-green: #176b58;
+        --aero-lime: #d3f36b;
+        --aero-border: #e2eae4;
+    }
+
+    .stApp {
+        background:
+            radial-gradient(ellipse at 12% 0%, rgba(211, 243, 107, .13), transparent 30rem),
+            #f4f7f4;
+        color: var(--aero-ink);
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
+
+    .main .block-container {
+        max-width: 1440px;
+        padding: 2rem 2.5rem 3rem;
+    }
+
+    .aero-hero {
+        position: relative;
+        display: flex;
+        min-height: 270px;
+        align-items: center;
+        justify-content: space-between;
+        overflow: hidden;
+        margin: 0 0 1.8rem;
+        padding: 2rem 2.5rem;
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 26px;
+        background: linear-gradient(118deg, #102d28 0%, #145746 63%, #1c7860 100%);
+        box-shadow: 0 18px 48px rgba(20, 72, 58, .16);
+        color: #f7fbf6;
+    }
+
+    .aero-hero::after {
+        position: absolute;
+        top: -190px;
+        right: 12%;
+        width: 430px;
+        height: 430px;
+        border: 1px solid rgba(211, 243, 107, .2);
+        border-radius: 50%;
+        box-shadow: 0 0 0 35px rgba(211, 243, 107, .035), 0 0 0 75px rgba(211, 243, 107, .025);
+        content: "";
+        pointer-events: none;
+    }
+
+    .aero-hero-copy,
+    .aero-brandline,
+    .aero-hero-art {
+        position: relative;
+        z-index: 1;
+    }
+
+    .aero-brandline {
+        display: flex;
+        align-items: center;
+        gap: .7rem;
+        margin-bottom: 1.5rem;
+        color: #eaf5e9;
+        font-size: .75rem;
+        font-weight: 750;
+        letter-spacing: .16em;
+    }
+
+    .aero-brandmark,
+    .aero-footer-mark {
+        display: inline-flex;
+        width: 34px;
+        height: 34px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(211, 243, 107, .55);
+        border-radius: 11px 11px 11px 3px;
+        background: rgba(211, 243, 107, .12);
+        color: var(--aero-lime);
+        font-size: 1rem;
+        font-weight: 850;
+        letter-spacing: 0;
+    }
+
+    .aero-brandline small {
+        margin-left: .35rem;
+        color: #a7c7b5;
+        font-size: .62rem;
+        font-weight: 600;
+        letter-spacing: .13em;
+    }
+
+    .aero-eyebrow {
+        margin: 0 0 .45rem;
+        color: var(--aero-lime);
+        font-size: .7rem;
+        font-weight: 750;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+    }
+
+    .aero-hero h1 {
+        margin: 0;
+        color: #fff;
+        font-size: clamp(2.2rem, 4vw, 3.45rem);
+        font-weight: 760;
+        letter-spacing: -.055em;
+        line-height: 1.02;
+    }
+
+    .aero-hero h1 span {
+        color: var(--aero-lime);
+    }
+
+    .aero-hero-description {
+        max-width: 620px;
+        margin: .9rem 0 0;
+        color: #c8dbd0;
+        font-size: .98rem;
+        line-height: 1.6;
+    }
+
+    .aero-hero-art {
+        display: flex;
+        width: 235px;
+        min-width: 205px;
+        height: 190px;
+        align-items: center;
+        justify-content: center;
+        margin-left: 1.5rem;
+    }
+
+    .aero-orbit {
+        position: absolute;
+        width: 158px;
+        height: 158px;
+        border: 1px solid rgba(211, 243, 107, .45);
+        border-radius: 50%;
+        transform: rotate(-28deg) scaleY(.55);
+    }
+
+    .aero-orbit-inner {
+        width: 112px;
+        height: 112px;
+        border-color: rgba(255, 255, 255, .27);
+        transform: rotate(38deg) scaleY(.72);
+    }
+
+    .aero-core {
+        display: flex;
+        width: 68px;
+        height: 68px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, .35);
+        border-radius: 22px 22px 22px 7px;
+        background: linear-gradient(145deg, #d3f36b, #9dcf55);
+        box-shadow: 0 10px 32px rgba(211, 243, 107, .25);
+        color: #173a2d;
+        font-size: 1.65rem;
+        font-weight: 850;
+    }
+
+    .aero-hero-tag {
+        position: absolute;
+        right: -2px;
+        bottom: 10px;
+        padding: .55rem .8rem;
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 12px;
+        background: rgba(10, 39, 32, .62);
+        color: #eaf5e9;
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .07em;
+    }
+
+    [data-testid="stTabs"] [role="tablist"] {
+        gap: .35rem;
+        padding: .38rem;
+        border: 1px solid var(--aero-border);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, .76);
+        box-shadow: 0 5px 18px rgba(23, 46, 42, .04);
+    }
+
+    [data-testid="stTabs"] button[role="tab"] {
+        min-height: 2.8rem;
+        padding: .55rem .95rem;
+        border-radius: 11px;
+        color: var(--aero-muted);
+        font-size: .83rem;
+        font-weight: 650;
+    }
+
+    [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+        background: #e9f4e9;
+        color: #145746;
+    }
+
+    [data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+        display: none;
+    }
+
+    h2, h3 {
+        color: var(--aero-ink);
+        letter-spacing: -.025em;
+    }
+
+    [data-testid="stExpander"] {
+        overflow: hidden;
+        border: 1px solid var(--aero-border);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, .85);
+    }
+
+    [data-testid="stFileUploader"] section {
+        border: 1px dashed #9bb9a8;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, .72);
+    }
+
+    .stButton > button,
+    .stDownloadButton > button {
+        min-height: 2.65rem;
+        border: 1px solid #d5e4d8;
+        border-radius: 11px;
+        background: #fff;
+        color: #205543;
+        font-weight: 650;
+        transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+
+    .stButton > button:hover,
+    .stDownloadButton > button:hover {
+        transform: translateY(-1px);
+        border-color: #77aa81;
+        box-shadow: 0 7px 18px rgba(23, 76, 57, .1);
+        color: #124a3b;
+    }
+
+    .stButton > button[kind="primary"] {
+        border-color: #176b58;
+        background: linear-gradient(120deg, #176b58, #23816a);
+        color: #fff;
+    }
+
+    [data-testid="stDataFrame"] {
+        overflow: hidden;
+        border: 1px solid var(--aero-border);
+        border-radius: 13px;
+        background: #fff;
+    }
+
+    [data-testid="stAlert"] {
+        border-radius: 13px;
+    }
+
+    .aero-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 2.4rem;
+        padding: 1.1rem 1.35rem;
+        border: 1px solid var(--aero-border);
+        border-radius: 17px;
+        background: rgba(255, 255, 255, .8);
+    }
+
+    .aero-footer-brand {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+    }
+
+    .aero-footer-mark {
+        width: 38px;
+        height: 38px;
+        border-color: #c9dfc9;
+        background: #e9f4e9;
+        color: #176b58;
+    }
+
+    .aero-footer-name {
+        color: var(--aero-ink);
+        font-size: .82rem;
+        font-weight: 800;
+        letter-spacing: .12em;
+    }
+
+    .aero-footer-note {
+        margin-top: .12rem;
+        color: #81928b;
+        font-size: .62rem;
+        letter-spacing: .13em;
+    }
+
+    .aero-signature {
+        color: var(--aero-muted);
+        font-size: .82rem;
+    }
+
+    .aero-signature strong {
+        margin-left: .25rem;
+        color: #176b58;
+        font-weight: 750;
+    }
+
+    @media (max-width: 760px) {
+        .main .block-container {
+            padding: 1rem 1rem 2rem;
+        }
+
+        .aero-hero {
+            min-height: auto;
+            padding: 1.5rem;
+            border-radius: 20px;
+        }
+
+        .aero-hero-art {
+            display: none;
+        }
+
+        .aero-brandline {
+            margin-bottom: 1.15rem;
+        }
+
+        .aero-footer {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        [data-testid="stTabs"] [role="tablist"] {
+            overflow-x: auto;
+        }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 # ----------------------------------------------------------------------
 # Helpers
@@ -66,11 +414,30 @@ def init_state():
 
 init_state()
 
-st.title("Holding Tax Data Migrator v2")
-st.caption(
-    "Rule-driven: loaded by default with the HT_TaxAssessment_Master schema "
-    "and the field rules from the SOP instruction document. Adjust per column, "
-    "resolve lookups, generate, validate against the SOP's own constraints."
+st.markdown(
+    """
+    <header class="aero-hero">
+        <div class="aero-hero-copy">
+            <div class="aero-brandline">
+                <span class="aero-brandmark">A</span>
+                <span>AEROCODE <small>DATA STUDIO</small></span>
+            </div>
+            <p class="aero-eyebrow">01 / TRANSFORM WITH CONFIDENCE</p>
+            <h1>Holding Tax<br><span>Data Migrator</span></h1>
+            <p class="aero-hero-description">
+                A rule-driven workspace for turning source registers into
+                validated, master-ready data.
+            </p>
+        </div>
+        <div class="aero-hero-art" aria-hidden="true">
+            <span class="aero-orbit"></span>
+            <span class="aero-orbit aero-orbit-inner"></span>
+            <span class="aero-core">A</span>
+            <span class="aero-hero-tag">95 TARGET FIELDS</span>
+        </div>
+    </header>
+    """,
+    unsafe_allow_html=True,
 )
 
 tabs = st.tabs([
@@ -437,9 +804,20 @@ with tabs[4]:
             st.session_state.code_lookups = cfg.get("code_lookups", {})
             st.success("Config loaded. Re-check Tab 2/3 — confirm source columns still line up if this is a different file.")
 
-st.divider()
-_, developer_credit, _ = st.columns([1, 2, 1])
-with developer_credit:
-    st.caption("Developed by")
-    st.markdown("**AEROCODE**")
-    st.caption("@Rizbi Islam")
+st.markdown(
+    """
+    <footer class="aero-footer">
+        <div class="aero-footer-brand">
+            <span class="aero-footer-mark">A</span>
+            <div>
+                <div class="aero-footer-name">AEROCODE</div>
+                <div class="aero-footer-note">ENGINEERING THE DATA FLOW</div>
+            </div>
+        </div>
+        <div class="aero-signature">Designed &amp; developed by
+            <strong>@Rizbi Islam</strong>
+        </div>
+    </footer>
+    """,
+    unsafe_allow_html=True,
+)
