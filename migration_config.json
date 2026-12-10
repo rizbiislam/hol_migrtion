@@ -6,7 +6,7 @@
     "AssessmentDate",
     "HoldingNo",
     "ClientNo",
-    "ZonelnfoId",
+    "ZoneInfoId",
     "IsActive",
     "InactiveDate",
     "ValuationDuringInactive",
@@ -41,7 +41,7 @@
     "Attachment",
     "WardId",
     "StreetId",
-    "BankAccountlnfoId",
+    "BankAccountInfoId",
     "HoldingType",
     "PropertyUseId",
     "PropertyTypeId",
@@ -223,7 +223,7 @@
       "cid_pad_width": 2,
       "cid_separator": "-"
     },
-    "ZonelnfoId": {
+    "ZoneInfoId": {
       "type": "batch_id",
       "source_col": null,
       "value": "145",
@@ -958,7 +958,7 @@
       "cid_pad_width": 2,
       "cid_separator": "-"
     },
-    "BankAccountlnfoId": {
+    "BankAccountInfoId": {
       "type": "manual_external",
       "source_col": null,
       "value": null,
