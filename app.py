@@ -436,3 +436,10 @@ with tabs[4]:
             st.session_state.value_maps = cfg.get("value_maps", {})
             st.session_state.code_lookups = cfg.get("code_lookups", {})
             st.success("Config loaded. Re-check Tab 2/3 — confirm source columns still line up if this is a different file.")
+
+st.divider()
+_, developer_credit, _ = st.columns([1, 2, 1])
+with developer_credit:
+    st.caption("Developed by")
+    st.markdown("**AEROCODE**")
+    st.caption("@Rizbi Islam")
